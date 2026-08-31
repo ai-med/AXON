@@ -1,0 +1,131 @@
+# =====================================================================
+# AXON-CoarseDiff configuration
+# ---------------------------------------------------------------------
+# Dataset location, datalist, resolution and HU clipping are taken from
+# the shared config (configs/common.yaml at the repository root) and do
+# NOT need to be set here.
+# =====================================================================
+runner: "CoarseDiffRunner"
+
+training:
+  n_epochs: 90
+  n_steps: 80000000
+  save_interval: 1
+  sample_interval: 40
+  validation_interval: 1
+  accumulate_grad_batches: 2
+
+testing:
+  clip_denoised: True
+  sample_num: 8
+  save_syn_scans: True
+
+wandb:
+  use_wandb: true
+  project:            # defaults to "<common project>-CoarseDiff" (e.g. AXON-CoarseDiff)
+  name: "coarsediff"
+
+tensorboard:
+  # Both switches are gated by configs/common.yaml; TensorBoard needs no
+  # network and writes to results/<dataset>/<model>/log/.
+  use_tensorboard: true
+
+data:
+  dataset_name: 'LIDC_IDRI'
+  dataset_type: 'LIDC_IDRI'
+  dataset_config:
+    # json_data_list, data_base_dir, fold, input_size, depth_size, ct_size,
+    # xray_size, hu_min and hu_max are provided by configs/common.yaml
+    batch_size: 2
+    augmentation_factor_train: 1
+    augmentation_factor_val: 1
+    augmentation_factor_test: 1
+    shuffle: true
+    to_normal: True
+    cache_rate: 0
+    rank: 0
+    world_size: 1
+    num_train_samples: null
+    num_validation_samples: null
+    num_test_samples: null
+    include_body_region: false
+  train:
+    batch_size: 1
+    shuffle: True
+  val:
+    batch_size: 1
+    shuffle: True
+  test:
+    batch_size: 1
+    shuffle: False
+
+model:
+  model_name: "coarsediff" # part of result path
+  model_type: "CoarseDiff" # options {"BBM", "CoarseDiff"}
+  latent_before_quant_conv: False
+  # To resume training, pass --resume_model / --resume_optim on the command
+  # line or set model_load_path / optim_sche_load_path here.
+
+  EMA:
+    use_ema: True
+    ema_decay: 0.995
+    update_ema_interval: 8 # step
+    start_ema_step: 30000
+
+  CondStageParams:
+    n_stages: 2
+    in_channels: 2
+    out_channels: 1
+
+  BB:
+    optimizer:
+      weight_decay: 0.000
+      optimizer: 'Adam'
+      lr: 1.e-4
+      beta1: 0.9
+
+    lr_scheduler:
+      factor: 0.5
+      patience: 3000
+      threshold: 0.0001
+      cooldown: 3000
+      min_lr: 5.e-7
+
+    params:
+      mt_type: 'linear' # options {'linear', 'sin'}
+      objective: 'ysubx' # options {'grad', 'noise', 'ysubx'}
+      loss_type: 'l2' # options {'l1', 'l2'}
+
+      skip_sample: True
+      sample_type: 'linear' # options {"linear", "sin"}
+      sample_step: 10
+
+      num_timesteps: 1000 # timesteps
+      eta: 1.0 # DDIM reverse process eta
+      max_var: 1.0 # maximum variance
+      target_depth: 128
+
+      UNetParams:
+        dims: 3
+        image_size: 128
+        in_channels: 2 # depending on the number of extra conditions
+        model_channels: 64
+        out_channels: 1
+        num_res_blocks: 2
+        use_fp16: True
+        attention_resolutions: !!python/tuple
+          - 16
+          - 8
+        channel_mult: !!python/tuple
+          - 1
+          - 2
+          - 3
+          - 4
+        conv_resample: True
+        num_heads: 8
+        num_head_channels: 64
+        use_scale_shift_norm: True
+        resblock_updown: True
+        use_spatial_transformer: False
+        context_dim:
+        condition_key: "SpatialRescaler" # options {"SpatialRescaler", "first_stage", "nocond"}

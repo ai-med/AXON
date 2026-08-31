@@ -1,0 +1,23 @@
+# AXON - single environment for all stages (CoarseDiff, FineDiff, SR, Pipeline)
+# Install PyTorch first, matching your CUDA version, e.g.:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu124
+torch>=2.4
+torchvision
+monai>=1.5.0
+numpy>=1.24,<2.0
+scipy
+pandas
+matplotlib
+einops
+h5py
+nibabel
+Pillow
+opencv-python
+scikit-image
+omegaconf
+PyYAML
+tqdm
+wandb
+tensorboard
+torchsummary
+torchio

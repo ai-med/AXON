@@ -1,0 +1,7 @@
+{
+    "model_dir": "./models",
+    "model_filename": "finediff_diff_unet.pt",
+    "output_dir": "./predictions",
+    "output_prefix": "finediff_diff_unet",
+    "existing_ckpt_filepath": "./models/finediff_diff_unet.pt"
+}

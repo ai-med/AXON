@@ -1,0 +1,46 @@
+{
+  "training": [
+    {
+      "id": "LIDC-IDRI-0001",
+      "fold": 0,
+      "spacing": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "image_original": "LIDC-IDRI-0001-CT.h5",
+      "image": "LIDC-IDRI-0001-CT.h5",
+      "label_front": "LIDC-IDRI-0001-X-RAY-FRONT.tiff",
+      "label_side": "LIDC-IDRI-0001-X-RAY-SIDE.tiff",
+      "bbm_output": "bbdm_2_views_output/LIDC-IDRI-0001_syn_CT.nii.gz"
+    },
+    {
+      "id": "LIDC-IDRI-0002",
+      "fold": 1,
+      "spacing": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "image_original": "LIDC-IDRI-0002-CT.h5",
+      "image": "LIDC-IDRI-0002-CT.h5",
+      "label_front": "LIDC-IDRI-0002-X-RAY-FRONT.tiff",
+      "label_side": "LIDC-IDRI-0002-X-RAY-SIDE.tiff",
+      "bbm_output": "bbdm_2_views_output/LIDC-IDRI-0002_syn_CT.nii.gz"
+    },
+    {
+      "id": "LIDC-IDRI-0003",
+      "fold": 2,
+      "spacing": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "image_original": "LIDC-IDRI-0003-CT.h5",
+      "image": "LIDC-IDRI-0003-CT.h5",
+      "label_front": "LIDC-IDRI-0003-X-RAY-FRONT.tiff",
+      "label_side": "LIDC-IDRI-0003-X-RAY-SIDE.tiff",
+      "bbm_output": "bbdm_2_views_output/LIDC-IDRI-0003_syn_CT.nii.gz"
+    }
+  ]
+}

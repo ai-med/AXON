@@ -1,0 +1,42 @@
+{
+    "diffusion_unet_inference": {
+        "bottom_region_index": [
+            0,
+            0,
+            1,
+            0
+        ],
+        "dim": [
+            128,
+            128,
+            128
+        ],
+        "modality": 1,
+        "num_inference_steps": 10,
+        "random_seed": 0,
+        "spacing": [
+            1.0,
+            1.0,
+            1.0
+        ],
+        "top_region_index": [
+            0,
+            1,
+            0,
+            0
+        ]
+    },
+    "diffusion_unet_train": {
+        "batch_size": 1,
+        "cache_rate": 0,
+        "lr": 0.0001,
+        "fold": 0,
+        "n_epochs": 1000,
+        "ct_size": [128,128,128],
+        "val_epochs": 1,
+        "num_validation_samples":10,
+        "num_infer_timesteps":1000,
+        "num_validation_timesteps":1000,
+        "acc_grad_batch":1
+    }
+}

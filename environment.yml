@@ -1,0 +1,29 @@
+name: axon
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip
+  - pip:
+      # Install a CUDA-specific PyTorch build if needed, e.g.:
+      #   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu124
+      - torch>=2.4
+      - torchvision
+      - monai>=1.5.0
+      - numpy>=1.24,<2.0
+      - scipy
+      - pandas
+      - matplotlib
+      - einops
+      - h5py
+      - nibabel
+      - Pillow
+      - opencv-python
+      - scikit-image
+      - omegaconf
+      - PyYAML
+      - tqdm
+      - wandb
+      - tensorboard
+      - torchsummary
+      - torchio

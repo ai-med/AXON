@@ -1,0 +1,72 @@
+# =====================================================================
+# AXON - shared configuration
+# =====================================================================
+# Parameters in this file are shared by ALL stages (CoarseDiff, FineDiff,
+# SR) and by the generation pipelines. They override the corresponding
+# entries of the per-stage configs, so dataset location, resolution and
+# intensity settings only ever need to be changed here.
+#
+# Relative paths are resolved with respect to the repository root.
+# =====================================================================
+
+data:
+  # Number of X-ray views the model is conditioned on: 1 (frontal only)
+  # or 2 (frontal + lateral). This switches the datalist below and the
+  # conditioning logic of CoarseDiff and the generation pipeline.
+  views: 2
+
+  # Root directory of the (preprocessed) dataset. It has to contain the
+  # files referenced by the datalists below, e.g.:
+  #   <base_dir>/LIDC-IDRI-0001-CT.h5                               (CT volume)
+  #   <base_dir>/LIDC-IDRI-0001-X-RAY-FRONT.tiff                    (frontal X-ray/DRR)
+  #   <base_dir>/LIDC-IDRI-0001-X-RAY-SIDE.tiff                     (lateral X-ray/DRR)
+  #   <base_dir>/bbdm_2_views_output/LIDC-IDRI-0001_syn_CT.nii.gz   (CoarseDiff 2-view output,
+  #   <base_dir>/bbdm_one_view_output/LIDC-IDRI-0001_syn_CT.nii.gz   resp. 1-view output; only
+  #                                                                  needed for FineDiff training)
+  base_dir: /path/to/LIDC-IDRI-AXON/
+
+  # Datalist per view setting; the active one is selected via `views`.
+  datalist_two_views: configs/datalists/lidc_datalist_two_views.json
+  datalist_one_view: configs/datalists/lidc_datalist_one_view.json
+
+  # Cross-validation fold used for validation. Fold 2 is always the test fold.
+  fold: 0
+
+resolution:
+  # Edge length of the cubic CT volume processed by CoarseDiff and FineDiff
+  volume: 128
+  # Edge length of the cubic CT volume produced by the SR stage
+  volume_sr: 256
+  # Size the X-ray / DRR projections are resized to
+  xray: 1024
+
+intensity:
+  # CT volumes are clipped to this HU range and normalized to [-1, 1]
+  hu_min: -100
+  hu_max: 900
+
+# ---------------------------------------------------------------------
+# Experiment tracking. The two backends are independent switches, so any
+# combination is valid. On clusters whose compute nodes have no outbound
+# internet, keep wandb off (or run it offline via WANDB_MODE=offline in
+# the train.sh scripts) and use TensorBoard, which only writes to disk.
+# ---------------------------------------------------------------------
+
+wandb:
+  # Global switch for Weights & Biases logging. Authentication is taken
+  # from the WANDB_API_KEY environment variable (or `wandb login`);
+  # optionally set WANDB_ENTITY to log to a team account.
+  enabled: false
+  # Project name prefix; each stage appends its own suffix,
+  # e.g. AXON-CoarseDiff, AXON-FineDiff, AXON-SR.
+  project: AXON
+
+tensorboard:
+  # Global switch for TensorBoard logging. Writes event files to the local
+  # filesystem only - no network access required, so this works on compute
+  # nodes that are firewalled off. Log directories per stage:
+  #   CoarseDiff  CoarseDiff/results/<dataset>/<model>/log/
+  #   FineDiff    FineDiff/models/tensorboard_logs/
+  #   SR          SR/outputs/<trial_name>/
+  # View with:  tensorboard --logdir <dir> --port 6006
+  enabled: true

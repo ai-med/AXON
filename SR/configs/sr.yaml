@@ -1,0 +1,35 @@
+# =====================================================================
+# AXON-SR configuration
+# ---------------------------------------------------------------------
+# Dataset location, datalist, fold, LR/HR resolution and HU clipping are
+# taken from the shared config (configs/common.yaml at the repository
+# root) and do NOT need to be set here.
+# =====================================================================
+batch_size: 2
+acc_grad_batch: 2
+cache_rate: 0
+rank: 0
+augmentatin_factor_train: 1
+augmentatin_factor_val: 1
+augmentatin_factor_test: 1
+world_size: 1
+shuffle: True
+device: 'cuda:0'
+output_dir: './outputs/'
+trial_name: 'sr'
+max_epoch: 56
+type: 'bf16'
+sample_interval: 1
+loss: 'l2'
+num_rrdba: 6
+nf: 16
+initial_lr: 0.0002
+decay_steps: 50000
+decay_factor: 0.97
+# Resume / evaluate from a checkpoint:
+#checkpoint_path: './outputs/sr/checkpoints/ckpt_epoch_XX.pt'
+# Both switches are additionally gated by configs/common.yaml.
+use_tensorboard: true
+use_wandb: true
+wandb_project:        # defaults to "<common project>-SR" (e.g. AXON-SR)
+wandb_name: 'sr'

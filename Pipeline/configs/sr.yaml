@@ -1,0 +1,4 @@
+# AXON-SR model definition used by the generation pipeline.
+# Must match the settings the SR checkpoint was trained with (SR/configs/sr.yaml).
+num_rrdba: 6
+nf: 16

@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+
+# Experiment tracking
+wandb/
+tensorboard_logs/
+
+# Data and checkpoints
+/data/
+*.pth
+*.pt
+*.pt.tmp
+*.pt.backup
+*.h5
+*.nii
+*.nii.gz
+
+# Training artefacts of the individual stages
+CoarseDiff/results/
+FineDiff/models/
+FineDiff/predictions/
+FineDiff/test_results/
+SR/outputs/
+Pipeline/results*/
+!Pipeline/checkpoints/.gitkeep
+
+# Same folders when a custom --result_path / output_dir / trial name is used.
+# Deliberately no generic `models/`: FineDiff/scripts/models/ and
+# Pipeline/finediff/models/ are source code.
+results/
+outputs/
+predictions/
+test_results/
+samples/
+
+# Cluster job logs
+slurm-*.out
+*.o[0-9]*
+*.e[0-9]*
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store

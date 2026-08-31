@@ -1,0 +1,8 @@
+{
+    "model_dir": "./models",
+    "model_filename": "finediff_controlnet.pt",
+    "output_dir": "./predictions",
+    "output_prefix": "finediff_controlnet",
+    "trained_unet_path": "./models/finediff_diff_unet_best.pt",
+    "existing_ckpt_filepath": null
+}
