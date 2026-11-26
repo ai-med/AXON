@@ -1,6 +1,6 @@
 # AXON: Conditional Diffusion for 3D CT Volume Reconstruction from 2D X-rays
 
-[![BMVC 2026](https://img.shields.io/badge/BMVC-2026-0055a5)](https://doi.org/10.5244/C.40.156)
+[![BMVC 2026](https://img.shields.io/static/v1?label=BMVC&message=2026&color=0055a5)](https://doi.org/10.5244/C.40.156)
 [![arXiv](https://img.shields.io/badge/arXiv-2603.26509-b31b1b.svg)](https://arxiv.org/abs/2603.26509)
 
 > 🎉 **Our paper was accepted at BMVC 2026!**
