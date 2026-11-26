@@ -1,5 +1,6 @@
 # AXON: Conditional Diffusion for 3D CT Volume Reconstruction from 2D X-rays
 
+[![BMVC 2026](https://img.shields.io/badge/BMVC-2026-0055a5)](https://doi.org/10.5244/C.40.156)
 [![arXiv](https://img.shields.io/badge/arXiv-2603.26509-b31b1b.svg)](https://arxiv.org/abs/2603.26509)
 
 > 🎉 **Our paper was accepted at BMVC 2026!**
@@ -294,10 +295,13 @@ If you use this code, please cite the AXON paper:
 
 ```bibtex
 @inproceedings{rath2026axon,
-  title     = {Conditional Diffusion for 3D CT Volume Reconstruction from 2D X-rays},
+  title     = {Conditional Diffusion for {3D} {CT} Volume Reconstruction from {2D} {X}-rays},
   author    = {Rath, Martin and Ghahremani, Morteza and Li, Yitong and
                Taghipour, Ashkan and Makowski, Marcus and Wachinger, Christian},
-  booktitle = {British Machine Vision Conference (BMVC)},
-  year      = {2026}
+  booktitle = {Proceedings of the British Machine Vision Conference (BMVC)},
+  publisher = {BMVA Press},
+  year      = {2026},
+  doi       = {10.5244/C.40.156},
+  url       = {https://bmvc2026.bmva.org/proceedings/papers/paper_00596/}
 }
 ```
